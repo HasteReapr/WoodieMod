@@ -1,0 +1,174 @@
+ManifestFileVersion: 0
+CRC: 1248964954
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 2c43d1c55858ca890f4e551cd89fab2c
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 88ea515888166f56e21e566a31a943ea
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 20
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 90
+  Script: {instanceID: 0}
+- Class: 91
+  Script: {instanceID: 0}
+- Class: 95
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+- Class: 114
+  Script: {fileID: -226763392, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+- Class: 114
+  Script: {fileID: -1124653335, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 136
+  Script: {instanceID: 0}
+- Class: 137
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+- Class: 319
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: RoR2
+  ClassName: ChildLocator/NameTransformPair
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.FaceInfo_Legacy
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.FontAssetCreationSettings
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.KerningTable
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_Character
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_FontFeatureTable
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.TMP_FontWeightPair
+- AssemblyName: Unity.TextMeshPro
+  ClassName: TMPro.VertexGradient
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.FaceInfo
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.Glyph
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.GlyphMetrics
+- AssemblyName: UnityEngine.TextCoreFontEngineModule
+  ClassName: UnityEngine.TextCore.GlyphRect
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+Assets:
+- Assets/WoodieAssets/WoodieBundle/Animation/animWoodieMenu.controller
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie team player.png
+- Assets/WoodieAssets/WoodieBundle/Mesh/Woodie_Model.fbx
+- Assets/WoodieAssets/WoodieBundle/Icons/circle.png
+- Assets/WoodieAssets/WoodieBundle/Animation/Werebeaver/beaver guy.blend
+- Assets/WoodieAssets/WoodieBundle/Animation/Weremoose/WereMoose.blend
+- Assets/WoodieAssets/WoodieBundle/Icons/werebeaverP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Werebeaver/beaver primary png.png
+- Assets/WoodieAssets/WoodieBundle/Materials/Bonfire.mat
+- Assets/WoodieAssets/WoodieBundle/Animation/animGoose.controller
+- Assets/WoodieAssets/WoodieBundle/Animation/animBeaver.controller
+- Assets/WoodieAssets/WoodieBundle/UI/WereFormUI.prefab
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/skill utility.png
+- Assets/WoodieAssets/WoodieBundle/Materials/Beaver.mat
+- Assets/WoodieAssets/WoodieBundle/Icons/Weregoose/Primary.png
+- Assets/WoodieAssets/WoodieBundle/Animation/Weregoose/goose and moose.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie ancient beaver.png
+- Assets/WoodieAssets/WoodieBundle/Textures/weregooseP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie tree guard.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie alien warrior.png
+- Assets/WoodieAssets/WoodieBundle/Woodie/Woodie_April_Update with base.blend
+- Assets/WoodieAssets/WoodieBundle/Textures/AXE RETRO.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie_Masquerader.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie 2024 verdant.png
+- Assets/WoodieAssets/WoodieBundle/Animation/Weregoose/GooseRigged.blend
+- Assets/WoodieAssets/WoodieBundle/Animation/Woodie_April_Update with base.blend
+- Assets/WoodieAssets/WoodieBundle/Animation/Werebeaver/beaver.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/Passive-Cursed.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/SKILL 01 png.png
+- Assets/WoodieAssets/WoodieBundle/Materials/Moose.mat
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/SKILL Primary+Secondary png.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Weremoose/moose primary png.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Weremoose/Moose In-Air Utilty.png
+- Assets/WoodieAssets/WoodieBundle/Animation/MaskYaw.mask
+- Assets/WoodieAssets/WoodieBundle/Icons/goose.png
+- Assets/WoodieAssets/WoodieBundle/Icons/weregooseP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Textures/werebeaverP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Materials/Woodie.mat
+- Assets/WoodieAssets/WoodieBundle/Mesh/BeaverForm.fbx
+- Assets/WoodieAssets/WoodieBundle/Textures/Snow_Fallen.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Weremoose/moose_lunge.png
+- Assets/WoodieAssets/WoodieBundle/Textures/Magmatic.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/skill special (1).png
+- Assets/WoodieAssets/WoodieBundle/Mesh/WereMoose.fbx
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie gladiator.png
+- Assets/WoodieAssets/WoodieBundle/Animation/animMoose.controller
+- Assets/WoodieAssets/WoodieBundle/Icons/Woodie/Skill Secondary.png
+- Assets/WoodieAssets/WoodieBundle/Textures/weremooseP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie hair retro.png
+- Assets/WoodieAssets/WoodieBundle/Animation/MaskPitch.mask
+- Assets/WoodieAssets/WoodieBundle/Animation/Weremoose/goose and moose.png
+- Assets/WoodieAssets/WoodieBundle/UI/October Crow SDF.asset
+- Assets/WoodieAssets/WoodieBundle/Icons/woodson.png
+- Assets/WoodieAssets/WoodieBundle/UI/October Crow.ttf
+- Assets/WoodieAssets/WoodieBundle/Animation/animWoodie.controller
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie roseate.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Weremoose/moose utility.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Werebeaver/beaver secondary.png
+- Assets/WoodieAssets/WoodieBundle/Icons/Weregoose/weregoose utility.png
+- Assets/WoodieAssets/WoodieBundle/Icons/moose.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie 2024 merrymaker.png
+- Assets/WoodieAssets/WoodieBundle/mdlWoodie.prefab
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie retro FULL.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie 2024 victorian.png
+- Assets/WoodieAssets/WoodieBundle/displayWoodie.prefab
+- Assets/WoodieAssets/WoodieBundle/Icons/Werebeaver/lunge.png
+- Assets/WoodieAssets/WoodieBundle/Materials/Goose.mat
+- Assets/WoodieAssets/WoodieBundle/Animation/UpperBody.mask
+- Assets/WoodieAssets/WoodieBundle/Icons/Weregoose/goose utility new png.png
+- Assets/WoodieAssets/WoodieBundle/Icons/weremooseP_png2.png
+- Assets/WoodieAssets/WoodieBundle/Textures/Swashbucklers.png
+- Assets/WoodieAssets/WoodieBundle/Mesh/GooseRigged.fbx
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie 2024.png
+- Assets/WoodieAssets/WoodieBundle/Animation/UpperBody.asset
+- Assets/WoodieAssets/WoodieBundle/Icons/beaver.png
+- Assets/WoodieAssets/WoodieBundle/Textures/Tree hugger.png
+- Assets/WoodieAssets/WoodieBundle/Textures/woodie 2024 future.png
+Dependencies: []
