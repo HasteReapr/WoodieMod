@@ -10,8 +10,8 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
 {
     internal class LungingPunch : BaseState
     {
-        public float duration = 1.25f;
-        public static float initialSpeedCoefficient = 4f;
+        public float duration = 1.4f;
+        public static float initialSpeedCoefficient = 2f;
         public static float finalSpeedCoefficient = 0.2f;
 
         public static float dodgeFOV = 3f;
@@ -54,7 +54,7 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
             Vector3 b = characterMotor ? characterMotor.velocity : Vector3.zero;
             previousPosition = transform.position - b;
 
-            PlayAnimation("FullBody, Override", "Moose_Secondary");
+            PlayAnimation("Moose Gesture, Override", "Moose_Secondary");
             Util.PlaySound(dodgeSoundString, gameObject);
 
             CreateImpactAttack();
@@ -89,7 +89,6 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
                 Vector3 vector = normalized * rollSpeed;
                 float d = Mathf.Max(Vector3.Dot(vector, forwardDirection), 0f);
                 vector = forwardDirection * d;
-                vector.y = 0f;
 
                 characterMotor.velocity = vector;
             }
@@ -108,7 +107,7 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
             impactAttack.attacker = gameObject;
             impactAttack.inflictor = gameObject;
             impactAttack.teamIndex = GetTeam();
-            impactAttack.damage = WoodieStaticValues.punchCoef;
+            impactAttack.damage = WoodieStaticValues.punchCoef * damageStat;
             impactAttack.procCoefficient = 1;
             //impactAttack.hitEffectPrefab = hitEffectPrefab;
             impactAttack.forceVector = Vector3.up;

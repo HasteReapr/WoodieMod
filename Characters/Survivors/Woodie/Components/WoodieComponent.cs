@@ -1,4 +1,5 @@
-﻿using RoR2;
+﻿using EntityStates;
+using RoR2;
 using RoR2.HudOverlay;
 using RoR2.UI;
 using System.Collections.Generic;
@@ -19,6 +20,44 @@ namespace WoodieMod.Woodie.Components
         Beaver
     }
 
+    internal class WoodieMain : GenericCharacterMain
+    {
+        public WoodieComponent woodieComp;
+        public bool overrideCharge = false;
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            woodieComp = GetComponent<WoodieComponent>();
+            overrideCharge = false;
+        }
+
+        public override void ProcessJump()
+        {
+            base.ProcessJump();
+            if (woodieComp.currentForm == CurrentWereform.Moose && !isGrounded && !overrideCharge)
+            {
+                overrideCharge = true;
+                skillLocator.utility = skillLocator.FindSkill("GAME_AIR_MOOSE_UTILITY");
+            }
+        }
+
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+
+            if(woodieComp.currentForm == CurrentWereform.Moose && overrideCharge)
+            {
+                if (characterMotor.isGrounded)
+                {
+                    overrideCharge = false;
+                    skillLocator.utility = skillLocator.FindSkill("GAME_MOOSE_UTILITY");
+                }
+            }
+        }
+    }
+
     internal class WoodieComponent : NetworkBehaviour
     {
         [SerializeField]
@@ -35,8 +74,7 @@ namespace WoodieMod.Woodie.Components
         private float _wereMeter;
         private float _prevWereMeter;
 
-        private OverlayController overlayController;
-        private OverlayController cardOverlayController;
+        public OverlayController overlayController;
         private HGTextMeshProUGUI uiTensionPerc;
         private ChildLocator overlayInstanceChildLocator;
         private List<ImageFillController> fillUIList = new List<ImageFillController>();
@@ -46,30 +84,30 @@ namespace WoodieMod.Woodie.Components
         public OverrideSkillDef GooseSkills;
         public OverrideSkillDef BeaverSkills;
 
+        public bool SetSkills = false;
+
         private SkillLocator locator;
 
         private void OnEnable()
         {
             overlayPrefab = WoodieAssets.WereMeters;
-            overlayPrefab.SetActive(false);
-            //overlayController = HudOverlayManager.AddOverlay(gameObject, new OverlayCreationParams
-            //{
-            //    prefab = overlayPrefab,
-            //    childLocatorEntry = overlayChildLocatorEntry
-            //});
-            //overlayController.onInstanceAdded += OverlayController_onInstanceAdded;
-            //overlayController.onInstanceRemove += OverlayController_onInstanceRemove;
+            //overlayPrefab.SetActive(false);
+            overlayController = HudOverlayManager.AddOverlay(gameObject, new OverlayCreationParams
+            {
+                prefab = overlayPrefab,
+                childLocatorEntry = overlayChildLocatorEntry
+            });
+            overlayController.onInstanceAdded += OverlayController_onInstanceAdded;
+            overlayController.onInstanceRemove += OverlayController_onInstanceRemove;
+
+            overlayController.active = false;
 
             currentForm = CurrentWereform.None;
         }
 
         private void OnDisable()
         {
-            if (this.cardOverlayController != null)
-            {
-                HudOverlayManager.RemoveOverlay(this.cardOverlayController);
-                this.cardOverlayController = null;
-            }
+            
         }
 
         private void OverlayController_onInstanceRemove(OverlayController arg1, GameObject arg2)
@@ -87,22 +125,6 @@ namespace WoodieMod.Woodie.Components
         private void OnEnter()
         {
             locator = GetComponent<SkillLocator>();
-
-            WoodieSkills = new OverrideSkillDef()
-            {
-                primary = locator.primary,
-                secondary = locator.secondary,
-                utility = locator.utility,
-                special = locator.special,
-            };
-
-            MooseSkills = new OverrideSkillDef()
-            {
-                primary = locator.FindSkill("GAME_MOOSE_PRIMARY"),
-                secondary = locator.FindSkill("GAME_MOOSE_SECONDARY"),
-                utility = locator.FindSkill("GAME_MOOSE_UTILITY"),
-                //special = locator.FindSkill("GAME_MOOSE_SPECIAL")
-            };
         }
 
         private void FixedUpdate()

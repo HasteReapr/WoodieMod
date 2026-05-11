@@ -20,7 +20,27 @@ namespace WoodieMod.Survivors.Woodie.SkillStates
             //makes the ui pop up
             woodieComp = GetComponent<WoodieComponent>();
             //selectorUI = woodieComp.overlayPrefab.gameObject;
-            woodieComp.overlayPrefab.SetActive(true);
+            woodieComp.overlayController.active = true;
+
+            if (woodieComp && !woodieComp.SetSkills)
+            {
+                woodieComp.SetSkills = true;
+
+                woodieComp.WoodieSkills = new OverrideSkillDef()
+                {
+                    primary = skillLocator.primary,
+                    secondary = skillLocator.secondary,
+                    utility = skillLocator.utility,
+                    special = skillLocator.special,
+                };
+
+                woodieComp.MooseSkills = new OverrideSkillDef()
+                {
+                    primary = skillLocator.FindSkill("GAME_MOOSE_PRIMARY"),
+                    secondary = skillLocator.FindSkill("GAME_MOOSE_SECONDARY"),
+                    utility = skillLocator.FindSkill("GAME_MOOSE_UTILITY"),
+                };
+            }
 
             childLoc = GetModelChildLocator();
 
@@ -48,12 +68,13 @@ namespace WoodieMod.Survivors.Woodie.SkillStates
 
                     PlayAnimation("FullBody, Override", "Moose_Exit");
                     GetModelAnimator().SetInteger("transformIndex", 0);
+                    GetModelAnimator().avatar = WoodieAssets.WoodieAvatar;
 
                     //Set woodie layer to 1 and moose layer to 0
                     GetModelAnimator().SetLayerWeight(0, 1);
                     GetModelAnimator().SetLayerWeight(1, 0);
 
-                    Skills.OverrideStateSkills(woodieComp.WoodieSkills, skillLocator);
+                    OverrideSkills(woodieComp.WoodieSkills);
 
                     outer.SetNextStateToMain();
                 }
@@ -65,11 +86,12 @@ namespace WoodieMod.Survivors.Woodie.SkillStates
                     childLoc.FindChild("Beaver").gameObject.SetActive(false);
                     childLoc.FindChild("Goose").gameObject.SetActive(false);
 
-                    Skills.OverrideStateSkills(woodieComp.MooseSkills, skillLocator);
+                    OverrideSkills(woodieComp.MooseSkills);
 
                     woodieComp.currentForm = CurrentWereform.Moose;
 
                     GetModelAnimator().SetInteger("transformIndex", 1);
+                    GetModelAnimator().avatar = WoodieAssets.MooseAvatar;
 
                     //Set moose layer to 1 and woodie layer to 0
                     GetModelAnimator().SetLayerWeight(0, 0);
@@ -96,11 +118,18 @@ namespace WoodieMod.Survivors.Woodie.SkillStates
             }
         }
 
+        public void OverrideSkills(OverrideSkillDef overrideDef)
+        {
+            skillLocator.primary = overrideDef.primary;
+            skillLocator.secondary = overrideDef.secondary;
+            skillLocator.utility = overrideDef.utility;
+        }
+
         public override void OnExit()
         {
             base.OnExit();
             //selectorUI.SetActive(true);
-            woodieComp.overlayPrefab.SetActive(false);
+            woodieComp.overlayController.active = false;
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

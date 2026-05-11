@@ -1,8 +1,11 @@
 ﻿using EntityStates;
 using RoR2;
 using RoR2.HudOverlay;
+using RoR2.Projectile;
+using System;
 using UnityEngine;
 using WoodieMod.Modules.BaseStates;
+using WoodieMod.Survivors.Woodie;
 
 namespace WoodieMod.Woodie.SkillStates
 {
@@ -22,7 +25,7 @@ namespace WoodieMod.Woodie.SkillStates
         {
             base.FixedUpdate();
 
-            if (inputBank.skill2.justReleased && !inputBank.skill2.hasPressBeenClaimed)
+            if (inputBank.skill2.justReleased && fixedAge >= 0.25f)
             {
                 outer.SetNextState(new ThrowRelease());
             }
@@ -43,7 +46,7 @@ namespace WoodieMod.Woodie.SkillStates
     public class ThrowRelease : BaseSkillState
     {
         public float duration = 0.4f;
-
+        private bool hasFired = false;
 
         public override void OnEnter()
         {
@@ -54,6 +57,23 @@ namespace WoodieMod.Woodie.SkillStates
         {
             base.FixedUpdate();
             outer.SetNextStateToMain();
+
+            if (!hasFired)
+            {
+                hasFired = true;
+                FireProjectileInfo info = new FireProjectileInfo()
+                {
+                    owner = gameObject,
+                    damage = WoodieStaticValues.throwCoef,
+                    force = 0,
+                    position = GetAimRay().origin,
+                    crit = characterBody.RollCrit(),
+                    projectilePrefab = WoodieAssets.ProjectileAxe,
+                    rotation = Util.QuaternionSafeLookRotation(GetAimRay().direction),
+                };
+
+                ProjectileManager.instance.FireProjectileServer(info);
+            }
         }
 
         public override void OnExit()

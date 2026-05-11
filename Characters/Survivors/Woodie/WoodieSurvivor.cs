@@ -41,7 +41,8 @@ namespace WoodieMod.Survivors.Woodie
             sortPosition = 100,
 
             crosshair = Asset.LoadCrosshair("Standard"),
-            podPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod"),
+            //podPrefab = LegacyResourcesAPI.Load<GameObject>("Prefabs/NetworkedObjects/SurvivorPod"),
+            podPrefab = null,
 
             maxHealth = 150f,
             healthRegen = 1.5f,
@@ -56,11 +57,26 @@ namespace WoodieMod.Survivors.Woodie
 
         public override CustomRendererInfo[] customRendererInfos => new CustomRendererInfo[]
         {
-                new CustomRendererInfo
-                {
-                    childName = "body",
-                    material = assetBundle.LoadMaterial("Woodie"),
-                },
+            new CustomRendererInfo
+            {
+                childName = "Man",
+                material = assetBundle.LoadMaterial("Woodie"),
+            },
+            new CustomRendererInfo
+            {
+                childName = "Moose",
+                material = assetBundle.LoadMaterial("Moose"),
+            },
+            new CustomRendererInfo
+            {
+                childName = "Goose",
+                material = assetBundle.LoadMaterial("Goose"),
+            },
+            new CustomRendererInfo
+            {
+                childName = "Beaver",
+                material = assetBundle.LoadMaterial("Beaver"),
+            },
         };
 
         public override UnlockableDef characterUnlockableDef => WoodieUnlockables.characterUnlockableDef;
@@ -130,7 +146,7 @@ namespace WoodieMod.Survivors.Woodie
         {
             Prefabs.ClearEntityStateMachines(bodyPrefab);
 
-            Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body", typeof(EntityStates.GenericCharacterMain), typeof(EntityStates.SpawnTeleporterState));
+            Prefabs.AddMainEntityStateMachine(bodyPrefab, "Body", typeof(WoodieMain), typeof(SpawnState));
 
             Prefabs.AddEntityStateMachine(bodyPrefab, "Woodie");
         }
@@ -372,9 +388,9 @@ namespace WoodieMod.Survivors.Woodie
             MooseUtility.hideInCharacterSelect = true;
             MooseUtility.SetHideInLoadout(true);
 
-            //GenericSkill MooseAerialUtility = Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "GAME_AIR_MOOSE_UTILITY", "AirUtilityMoose", true);
-            //MooseAerialUtility.hideInCharacterSelect = true;
-            //MooseAerialUtility.SetHideInLoadout(true);
+            GenericSkill MooseAerialUtility = Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "GAME_AIR_MOOSE_UTILITY", "AirUtilityMoose", true);
+            MooseAerialUtility.hideInCharacterSelect = true;
+            MooseAerialUtility.SetHideInLoadout(true);
 
             SkillDef MooseChargeDef = Skills.CreateSkillDef<SkillDef>(new SkillDefInfo
             {
@@ -406,6 +422,37 @@ namespace WoodieMod.Survivors.Woodie
                 forceSprintDuringState = false,
             });
             Skills.AddSkillToFamily(MooseUtility.skillFamily, MooseChargeDef);
+
+            SkillDef MooseUppercutDef = Skills.CreateSkillDef<SkillDef>(new SkillDefInfo
+            {
+                skillName = "MooseCharge",
+                skillNameToken = Woodie_PREFIX + "SPIN_NAME",
+                skillDescriptionToken = Woodie_PREFIX + "SPIN_DESC",
+                skillIcon = assetBundle.LoadAsset<Sprite>("Moose In-Air Utilty"),
+
+                activationState = new EntityStates.SerializableEntityStateType(typeof(UpperCut)),
+                activationStateMachineName = "Woodie",
+                interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
+
+                baseRechargeInterval = 6f,
+                baseMaxStock = 1,
+
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+
+                resetCooldownTimerOnUse = false,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = false,
+                beginSkillCooldownOnSkillEnd = false,
+
+                isCombatSkill = false,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = false,
+            });
+            Skills.AddSkillToFamily(MooseAerialUtility.skillFamily, MooseUppercutDef);
 
             //GenericSkill GooseUtility = Skills.CreateGenericSkillWithSkillFamily(bodyPrefab, "GAME_GOOSE_UTILITY", "UtilityGoose", true);
             //GooseUtility.hideInCharacterSelect = true;

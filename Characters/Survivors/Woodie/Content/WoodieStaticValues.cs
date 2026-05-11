@@ -9,11 +9,12 @@ namespace WoodieMod.Survivors.Woodie
     {
         //normals
         public const float axeCoef = 1.25f;
+        public const float throwCoef = 0.65f;
         public const float spinCoef = 0.95f;
 
-        public const float punchCoef = 1.85f;
-        public const float lungeCoef = 3.5f;
-        public const float chargeCoef = 2.3f;
-        public const float uppercutCoef = 2.75f;
+        public const float punchCoef = 2.65f;
+        public const float lungeCoef = 4f;
+        public const float chargeCoef = 2.65f;
+        public const float uppercutCoef = 3.4f;
     }
 }

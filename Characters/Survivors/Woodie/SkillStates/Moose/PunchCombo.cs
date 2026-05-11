@@ -13,7 +13,7 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
 
         public override void OnEnter()
         {
-            hitboxGroupName = "PunchGroup" + (1 + swingIndex);
+            hitboxGroupName = "PunchGroup";
 
             damageType = DamageTypeCombo.GenericPrimary;
             damageCoefficient = damageCoef;
@@ -48,7 +48,7 @@ namespace WoodieMod.Survivors.Woodie.Moose.SkillStates
 
         protected override void PlayAttackAnimation()
         {
-            PlayCrossfade("Gesture, Override", "Moose_Punch-" + (1 + swingIndex), playbackRateParam, duration, 0.1f * duration);
+            PlayCrossfade("Moose Gesture, Override", "Moose_Punch-" + (1 + swingIndex), playbackRateParam, duration, 0.1f * duration);
         }
 
         protected override void PlaySwingEffect()
